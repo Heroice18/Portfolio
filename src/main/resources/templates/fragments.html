@@ -30,7 +30,8 @@
     </footer>
 
     <section class="content-panel container page-feature"
-             th:fragment="page-feature(feature)"
+             th:fragment="page-feature(feature, imagePosition)"
+             th:classappend="| page-feature--image-${imagePosition}|"
              aria-label="Page introduction">
         <img class="page-feature-image" th:src="@{${feature.image}}" th:alt="${feature.imageAlt}" />
         <div class="page-feature-copy">
@@ -64,6 +65,36 @@
                th:text="${card.linkText}">View project</a>
         </div>
     </article>
+
+    <section class="container detail-rows"
+             th:fragment="detail-rows(rows, sectionLabel)"
+             th:attr="aria-label=${sectionLabel}">
+        <div class="detail-row" th:each="row : ${rows}">
+            <article class="content-panel detail-card">
+                <h2 th:text="${row.leftHeading}">Technology or role</h2>
+                <ul class="detail-list">
+                    <li th:each="item : ${row.leftItems}" th:text="${item}">Skill or technology</li>
+                </ul>
+            </article>
+            <article class="content-panel detail-card">
+                <div class="detail-card-heading">
+                    <h2>
+                        <span th:text="${row.rightHeading}">Examples</span>
+                        <span class="detail-date"
+                              th:if="${!#strings.isEmpty(row.rightDate)}"
+                              th:text="${row.rightDate}">Date</span>
+                    </h2>
+                    <img class="detail-company-logo"
+                         th:if="${!#strings.isEmpty(row.logoImage)}"
+                         th:src="@{${row.logoImage}}"
+                         th:alt="${row.logoAlt}" />
+                </div>
+                <ul class="detail-list">
+                    <li th:each="item : ${row.rightItems}" th:text="${item}">Example or description</li>
+                </ul>
+            </article>
+        </div>
+    </section>
 
     <section class="content-panel container linkedin-panel"
              th:fragment="linkedin-carousel(title, posts, carouselId)"

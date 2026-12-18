@@ -11,7 +11,7 @@
         <header th:replace="~{fragments :: site-header}"></header>
 
         <main class="page-content">
-            <section th:replace="~{fragments :: page-feature(${pageFeature})}"></section>
+            <section th:replace="~{fragments :: page-feature(${pageFeature}, 'left')}"></section>
 
             <section class="container cascade-section" aria-labelledby="personal-projects-title">
                 <h2 id="personal-projects-title">Personal Projects</h2>

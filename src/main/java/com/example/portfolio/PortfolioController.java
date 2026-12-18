@@ -14,7 +14,7 @@ public class PortfolioController {
             "Brandon with his family outdoors.",
             "",
             "About Me",
-            "Hiya! My name is Brandon Ison. I'm a senior software engineer, father, and leader and I love my life I've built for myself. I can't wait to learn more about you, in the meantime, here some fun facts about me!"
+            "Hiya! My name is Brandon Ison. I'm a senior software engineer, father, leader, and I love my life I've built for myself. I can't wait to learn more about you, in the meantime, here some fun facts about me!"
     );
 
     private static final List<CascadeCard> ABOUT_STORIES = List.of(
@@ -57,6 +57,96 @@ public class PortfolioController {
             "My Personal Projects",
             "Below are some projects I've worked on in my free time. Feel free to click on them to go to the " +
                     "project Github repo and learn more about them!"
+    );
+
+    private static final PageFeature WORK_FEATURE = new PageFeature(
+            "/images/carousel-work.png",
+            "Software development illustration",
+            "Professional background",
+            "Experience",
+            "Explore relevant roles, collaborations, and milestones."
+    );
+
+    private static final PageFeature TECHNOLOGIES_FEATURE = new PageFeature(
+            "/images/carousel-technologies.png",
+            "Technology illustration",
+            "Tools of the trade",
+            "Technologies",
+            "Listed from most used to least used."
+    );
+
+    private static final List<DetailRow> EXPERIENCE_ROWS = List.of(
+            new DetailRow(
+                    "Skills",
+                    List.of("Java", "Spring Boot", "Kafka", "MongoDB", "AWS", "Node.js", "MySQL"),
+                    "Senior Software Engineer - KUBRA",
+                    List.of("Software engineering and application development."),
+                    "/images/kubra-logo.png",
+                    "KUBRA logo",
+                    "2025 – Present"
+            ),
+            new DetailRow(
+                    "Skills",
+                    List.of("Java", "Spring Boot", "JavaScript", "HTML and CSS"),
+                    "Full Stack Software Engineer - General Motors",
+                    List.of("Engineered Angular, JavaScript, and Java enterprise software that enabled users to automate the import and management of automotive components, increasing vehicle production by over 70%.",
+                            "Directed and engineered the inclusion of 12 catalogs of automotive components across more than 10 teams comprising over 100 engineers, streamlining vehicle production process, and minimizing training for each team.",
+                            "Collaborated with over 10 engineering departments to design and then implement over 20 Car HUD screen layouts to all GM vehicles, increasing performance by over 50%."),
+                    "/images/general-motors-logo.png",
+                    "General Motors logo",
+                    "2021 – 2025"
+            )
+    );
+
+    private static final List<DetailRow> TECHNOLOGY_ROWS = List.of(
+            new DetailRow(
+                    "Java",
+                    List.of("Primary language for application development."),
+                    "Examples in Practice",
+                    List.of("Spring Boot portfolio application and the Wrestling-Plus project.")
+            ),
+            new DetailRow(
+                    "Spring Boot",
+                    List.of("Framework for building Java web applications and services."),
+                    "Examples in Practice",
+                    List.of("Serves this portfolio's routes and server-rendered pages.")
+            ),
+            new DetailRow(
+                    "Node.js",
+                    List.of("JavaScript runtime for application development."),
+                    "Examples in Practice",
+                    List.of("Run JavaScript outside the browser for application and server-side code.")
+            ),
+            new DetailRow(
+                    "JavaScript / TypeScript",
+                    List.of("Languages for interactive web experiences and application logic."),
+                    "Examples in Practice",
+                    List.of("JavaScript initializes the LinkedIn carousel; TypeScript adds static types to JavaScript.")
+            ),
+            new DetailRow(
+                    "Kotlin",
+                    List.of("Language for Android application development."),
+                    "Examples in Practice",
+                    List.of("Used by the TAG-Andoid community location-sharing project.")
+            ),
+            new DetailRow(
+                    "Python",
+                    List.of("Language for automation and scripting."),
+                    "Examples in Practice",
+                    List.of("Used by the Pokemon Shiny Automation Tool.")
+            ),
+            new DetailRow(
+                    "HTML / CSS",
+                    List.of("Structure and style responsive web interfaces."),
+                    "Examples in Practice",
+                    List.of("Define the markup and responsive styling across this portfolio.")
+            ),
+            new DetailRow(
+                    "Thymeleaf",
+                    List.of("Template engine for rendering server-side HTML."),
+                    "Examples in Practice",
+                    List.of("Renders portfolio pages and shared fragments from Spring MVC routes.")
+            )
     );
 
     private static final List<CascadeCard> PROJECT_CARDS = List.of(
@@ -133,6 +223,8 @@ public class PortfolioController {
     public String work(Model model) {
         model.addAttribute("title", "Experience | Brandon");
         model.addAttribute("page", "Work");
+        model.addAttribute("pageFeature", WORK_FEATURE);
+        model.addAttribute("detailRows", EXPERIENCE_ROWS);
         return "work";
     }
 
@@ -149,6 +241,8 @@ public class PortfolioController {
     public String technologies(Model model) {
         model.addAttribute("title", "Technologies | Brandon");
         model.addAttribute("page", "Technologies");
+        model.addAttribute("pageFeature", TECHNOLOGIES_FEATURE);
+        model.addAttribute("detailRows", TECHNOLOGY_ROWS);
         return "technologies";
     }
 }

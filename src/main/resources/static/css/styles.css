@@ -420,14 +420,21 @@ h1 {
 .page-feature {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-areas: "image copy";
     align-items: center;
     gap: 2.5rem;
     max-width: 1000px;
     padding: 3rem;
 }
 
+.page-feature--image-right {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-areas: "copy image";
+}
+
 .page-feature-image {
     display: block;
+    grid-area: image;
     width: 100%;
     max-height: 480px;
     border-radius: 1rem;
@@ -435,6 +442,7 @@ h1 {
 }
 
 .page-feature-copy {
+    grid-area: copy;
     min-width: 0;
 }
 
@@ -541,25 +549,73 @@ h1 {
     margin-top: 1.25rem;
 }
 
-.work-intro,
-.work-section {
-    padding: 2rem 2.5rem;
+.detail-rows {
+    display: grid;
+    gap: 1.25rem;
 }
 
-.work-intro h1,
-.work-section h2 {
-    margin-top: 0;
+.detail-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    gap: 1.25rem;
 }
 
-.work-intro p:last-child,
-.work-section p:last-child {
-    margin-bottom: 0;
+.detail-card {
+    min-width: 0;
+    padding: 2rem;
     color: var(--text-dark);
 }
 
-.work-section {
-    min-height: 220px;
-    scroll-margin-top: 1.5rem;
+.detail-card h2 {
+    margin: 0;
+    color: var(--text-dark);
+}
+
+.detail-card > h2 {
+    margin-bottom: 1.25rem;
+}
+
+.detail-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.detail-card-heading h2 {
+    min-width: 0;
+}
+
+.detail-card-heading h2 span {
+    display: block;
+}
+
+.detail-date {
+    margin-top: 0.25rem;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.detail-company-logo {
+    display: block;
+    flex: 0 0 auto;
+    width: 96px;
+    height: 96px;
+    margin-top: -0.25rem;
+    border-radius: 0.75rem;
+    object-fit: contain;
+}
+
+.detail-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.detail-list li {
+    padding-left: 0.2rem;
 }
 
 .project-grid {
@@ -608,43 +664,6 @@ h1 {
 .project-card a:focus-visible {
     outline: 3px solid #ffffff;
     outline-offset: 3px;
-}
-
-.technology-list {
-    display: grid;
-    gap: 0.75rem;
-    margin: 1.5rem 0 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: technology;
-}
-
-.technology-list li {
-    display: grid;
-    grid-template-columns: 2rem minmax(0, 1fr);
-    column-gap: 0.75rem;
-    align-items: baseline;
-    padding: 0.85rem 1rem;
-    border: 1px solid rgba(22, 61, 96, 0.25);
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.14);
-    counter-increment: technology;
-}
-
-.technology-list li::before {
-    grid-row: span 2;
-    color: var(--text-dark);
-    font-weight: 700;
-    content: counter(technology, decimal-leading-zero);
-}
-
-.technology-list strong {
-    color: var(--text-dark);
-}
-
-.technology-list span {
-    grid-column: 2;
-    color: var(--text-dark);
 }
 
 .site-footer {
@@ -713,9 +732,14 @@ h1 {
 
     .page-feature {
         grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "image" "copy";
         justify-items: center;
         gap: 1.5rem;
         padding: 1.5rem;
+    }
+
+    .page-feature--image-right {
+        grid-template-areas: "copy" "image";
     }
 
     .page-feature-image {
@@ -750,8 +774,7 @@ h1 {
         padding: 1.5rem;
     }
 
-    .work-intro,
-    .work-section {
+    .detail-card {
         padding: 1.5rem;
     }
 
@@ -781,6 +804,10 @@ h1 {
 }
 
 @media (max-width: 760px) {
+    .detail-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .nav {
         display: grid;
         grid-template-columns: minmax(0, 1fr);

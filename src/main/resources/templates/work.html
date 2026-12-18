@@ -11,18 +11,9 @@
         <header th:replace="~{fragments :: site-header}"></header>
 
         <main class="page-content">
-            <div class="container work-page">
-                <section class="content-panel work-intro" aria-labelledby="experience-title">
-                    <p class="eyebrow">Professional background</p>
-                    <h1 id="experience-title">Experience</h1>
-                    <p>Explore relevant roles, collaborations, and milestones.</p>
-                </section>
-
-                <section class="content-panel work-section" aria-labelledby="roles-title">
-                    <p class="eyebrow">01</p>
-                    <h2 id="roles-title">Roles &amp; Experience</h2>
-                    <p>Add relevant roles, collaborations, or milestones here.</p>
-                </section>
+            <div class="work-page">
+                <section th:replace="~{fragments :: page-feature(${pageFeature}, 'right')}"></section>
+                <section th:replace="~{fragments :: detail-rows(${detailRows}, 'Experience and skills')}"></section>
             </div>
         </main>
 
